@@ -1,5 +1,5 @@
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
+import java.time.temporal.*;
 
 public class LibraryItem {
 
@@ -10,13 +10,13 @@ public class LibraryItem {
     private int loanPeriod;
     private LocalDate dueDate;
 
-    public LibraryItem(String title, String id, LocalDate checkedoutDate, boolean checkedOut, int loanPeriod, LocalDate dueDate) {
+    public LibraryItem(String title, String id, int loanPeriod) {
         this.title = title;
         this.id = id;
-        this.checkedoutDate = checkedoutDate;
-        this.checkedOut = checkedOut;
+        this.checkedoutDate = null;
+        this.checkedOut = false;
         this.loanPeriod = loanPeriod;
-        this.dueDate = dueDate;
+        this.dueDate = null;
     }
     public String getTitle() {
         return title;
@@ -35,5 +35,18 @@ public class LibraryItem {
     }
     public LocalDate getDueDate() {
         return dueDate;
+    }
+    public void setDueDate(LocalDate newDueDate) {
+        dueDate = newDueDate;
+    }
+    public void checkOut() {
+        checkedOut = true;
+        checkedoutDate = LocalDate.now();
+        dueDate = checkedoutDate.plusDays(loanPeriod);
+    }
+    public double getLateFee() {
+        long daysLate = ChronoUnit.DAYS.between(dueDate, LocalDate.now());
+        double lateFee = daysLate * 3.50;
+        return lateFee;
     }
 }
