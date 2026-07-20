@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.time.LocalDate;
+import java.util.Scanner;
 
 
 public class Main {
@@ -24,20 +25,98 @@ public class Main {
         items.add(c2);
         items.add(c3);
 
-        b1.checkOut();
-        b1.setDueDate(LocalDate.now().minusDays(5));
-        m3.checkOut();
-        m3.setDueDate(LocalDate.now().minusDays(10));
-        c2.checkOut();
-        c2.setDueDate(LocalDate.now().minusDays(12));
+        Scanner scanner = new Scanner(System.in);
+        boolean running = true;
+        while (running) {
+            System.out.println("What would you like to do? ");
+            System.out.println("1. View book catalog");
+            System.out.println("2. View movie catalog");
+            System.out.println("3. View comic catalog");
+            System.out.println("4. Add item to library collection");
+            System.out.println("5. Exit");
+            int choice = scanner.nextInt();
 
-        for (LibraryItem i : items) {
-            if (i.getDueDate() == null) {
-                System.out.println(i.getId() + "|" + i.getTitle() + "|" + " Has not been checked out.");
-            } else {
-                double fee = i.getLateFee();
-                System.out.println(i.getId() + "|" + i.getTitle() + "|" + "Late fee is: $" + fee);
+            switch (choice) {
+                case 1:
+                    for (LibraryItem b : items) {
+                        if (b instanceof Book) {
+                            if (b.getCheckedOut()) {
+                                System.out.println(b.getId() + "|" + b.getTitle() + "|" + b.getDueDate());
+                            } else {
+                                System.out.println(b.getId() + "|" + b.getTitle() + "|" + "Available for checkout");
+                            }
+                        }
+                    }
+                break;
+
+                case 2:
+                    for (LibraryItem m : items) {
+                        if (m instanceof Movie) {
+                            if (m.getCheckedOut()) {
+                                System.out.println(m.getId() + "|" + m.getTitle() + "|" + m.getDueDate());
+                            } else {
+                                System.out.println(m.getId() + "|" + m.getTitle() + "|" + "Available for checkout");
+                            }
+                        }
+                    }
+                    break;
+
+                case 3:
+                    for (LibraryItem c : items) {
+                        if (c instanceof ComicBook) {
+                            if (c.getCheckedOut()) {
+                                System.out.println(c.getId() + "|" + c.getTitle() + "|" + c.getDueDate());
+                            } else {
+                                System.out.println(c.getId() + "|" + c.getTitle() + "|" + "Available for checkout");
+                            }
+                        }
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("What type of media is being added?");
+                    System.out.println("1. Book");
+                    System.out.println("2. Movie");
+                    System.out.println("3. Comic Book");
+                    int mediaType = scanner.nextInt();
+                    scanner.nextLine();
+                    switch (mediaType) {
+                        case 1: {
+                            System.out.println("Book title: ");
+                            String title = scanner.nextLine();
+                            System.out.println("Assign a Book ID: ");
+                            String id = scanner.nextLine();
+                            Book newBook = new Book(title, id);
+                            items.add(newBook);
+                        }
+                        break;
+
+                        case 2: {
+                            System.out.println("Movie title: ");
+                            String title = scanner.nextLine();
+                            System.out.println("Assign a Movie ID: ");
+                            String id = scanner.nextLine();
+                            Movie newMovie = new Movie(title, id);
+                            items.add(newMovie);
+                        }
+                        break;
+
+                        case 3: {
+                            System.out.println("Comic book title: ");
+                            String title = scanner.nextLine();
+                            System.out.println("Assign a Comic Book ID: ");
+                            String id = scanner.nextLine();
+                            ComicBook newComicBook = new ComicBook(title, id);
+                            items.add(newComicBook);
+                        }
+                        break;
+                    }
+                    break;
+                case 5:
+                    running = false;
+                    break;
+                }
             }
+            scanner.close();
         }
     }
-}
