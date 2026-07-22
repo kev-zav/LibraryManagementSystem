@@ -1,7 +1,5 @@
 import java.util.ArrayList;
-import java.time.LocalDate;
 import java.util.Scanner;
-
 
 public class Main {
     public static void main (String[] args) {
@@ -35,6 +33,7 @@ public class Main {
             System.out.println("4. Add item to library collection");
             System.out.println("5. Exit");
             int choice = scanner.nextInt();
+            scanner.nextLine(); // Clears the leftover newline character
 
             switch (choice) {
                 case 1:
@@ -47,8 +46,34 @@ public class Main {
                             }
                         }
                     }
-                break;
+                    while (true) {
+                        System.out.println("Would you like to check out a book?");
+                        String response = scanner.nextLine();
 
+                        if ("yes".equalsIgnoreCase(response)) {
+                            System.out.println("What book would you like to check out?");
+                            boolean found = false;
+                            String selectedBook = scanner.nextLine();
+
+                            for (LibraryItem b : items) {
+                                if (b.getTitle().equalsIgnoreCase(selectedBook)) {
+                                   b.checkOut();
+                                   System.out.println("You have checked out " + b.getTitle() + ".");
+                                   System.out.println("Return back by " + b.getDueDate());
+                                   found = true;
+                                   break;
+                                }
+                            }
+                            if (!found) {
+                                System.out.println("Enter an available book");
+                                continue;
+                            }
+                            break;
+                        } else {
+                            break;
+                        }
+                    }
+                    break;
                 case 2:
                     for (LibraryItem m : items) {
                         if (m instanceof Movie) {
@@ -57,6 +82,33 @@ public class Main {
                             } else {
                                 System.out.println(m.getId() + "|" + m.getTitle() + "|" + "Available for checkout");
                             }
+                        }
+                    }
+                    while (true) {
+                        System.out.println("Would you like to check out a movie?");
+                        String response = scanner.nextLine();
+
+                        if ("yes".equalsIgnoreCase(response)) {
+                            System.out.println("What movie would you like to check out?");
+                            boolean found = false;
+                            String selectedMovie = scanner.nextLine();
+
+                            for (LibraryItem m : items) {
+                                if (m.getTitle().equalsIgnoreCase(selectedMovie)) {
+                                   m.checkOut();
+                                   System.out.println("You have checked out " + m.getTitle() + ".");
+                                   System.out.println("Return back by " + m.getDueDate());
+                                   found = true;
+                                   break;
+                                }
+                            }
+                            if (!found) {
+                                System.out.println("Enter an available movie");
+                                continue;
+                            }
+                            break;
+                        } else {
+                            break;
                         }
                     }
                     break;
@@ -71,6 +123,33 @@ public class Main {
                             }
                         }
                     }
+                    while (true) {
+                        System.out.println("Would you like to check out a comic book?");
+                        String response = scanner.nextLine();
+
+                        if ("yes".equalsIgnoreCase(response)) {
+                            System.out.println("What comic book would you like to check out?");
+                            boolean found = false;
+                            String selectedComicBook = scanner.nextLine();
+
+                            for (LibraryItem c : items) {
+                                if (c.getTitle().equalsIgnoreCase(selectedComicBook)) {
+                                   c.checkOut();
+                                   System.out.println("You have checked out " + c.getTitle() + ".");
+                                   System.out.println("Return back by " + c.getDueDate());
+                                   found = true;
+                                   break;
+                                }
+                            }
+                            if (!found) {
+                                System.out.println("Enter an available comic book");
+                                continue;
+                            }
+                            break;
+                        } else {
+                            break;
+                        }
+                    }
                     break;
 
                 case 4:
@@ -79,7 +158,8 @@ public class Main {
                     System.out.println("2. Movie");
                     System.out.println("3. Comic Book");
                     int mediaType = scanner.nextInt();
-                    scanner.nextLine();
+                    scanner.nextLine(); // Clears the leftover newline character
+                    
                     switch (mediaType) {
                         case 1: {
                             System.out.println("Book title: ");
@@ -115,8 +195,8 @@ public class Main {
                 case 5:
                     running = false;
                     break;
-                }
             }
-            scanner.close();
         }
+        scanner.close();
     }
+}
