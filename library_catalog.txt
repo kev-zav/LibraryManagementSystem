@@ -1,0 +1,11 @@
+The Lightning Thief,1459,null,false,14,null
+Divergent,1275,null,false,14,null
+Of Mice and Men,1597,null,false,14,null
+The Odysseus,2947,null,false,7,null
+Spiderman: Brand New Day,2005,null,false,7,null
+Oppenheimer,2495,null,false,7,null
+Batman: Volume 3,3972,null,false,10,null
+Spiderman: Volume 24,3907,null,false,10,null
+Black Panther: Volume 39,3455,null,false,10,null
+1984,1244,2026-07-22,true,14,2026-08-05
+To Kill A Mockingbird,1987,null,false,14,null

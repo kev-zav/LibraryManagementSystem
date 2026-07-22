@@ -39,6 +39,15 @@ public class LibraryItem {
     public void setDueDate(LocalDate newDueDate) {
         dueDate = newDueDate;
     }
+    public void setCheckedOut(boolean newCheckedOut) {
+        checkedOut = newCheckedOut;
+    }
+    public void setLoanPeriod(int newLoanPeriod) {
+        loanPeriod = newLoanPeriod;
+    }
+    public void setCheckoutDate(LocalDate newCheckedoutDate) {
+        checkedoutDate = newCheckedoutDate;
+    }
     public void checkOut() {
         checkedOut = true;
         checkedoutDate = LocalDate.now();

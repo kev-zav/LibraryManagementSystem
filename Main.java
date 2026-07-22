@@ -1,29 +1,84 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.time.LocalDate;
+import java.io.File;
+import java.io.IOException;
+import java.io.FileWriter;
 
 
 public class Main {
     public static void main (String[] args) {
         ArrayList<LibraryItem> items = new ArrayList<>();
-        Book b1 = new Book("The Lightning Thief", "1459");
-        Book b2 = new Book("Divergent", "1275");
-        Book b3 = new Book("Of Mice and Men", "1597");
-        Movie m1 = new Movie("The Odysseus", "2947");
-        Movie m2 = new Movie("Spiderman: Brand New Day", "2005");
-        Movie m3 = new Movie("Oppenheimer", "2495");
-        ComicBook c1 = new ComicBook("Batman: Volume 3", "3972");
-        ComicBook c2 = new ComicBook("Spiderman: Volume 24", "3907");
-        ComicBook c3 = new ComicBook("Black Panther: Volume 39", "3455");
-        items.add(b1);
-        items.add(b2);
-        items.add(b3);
-        items.add(m1);
-        items.add(m2);
-        items.add(m3);
-        items.add(c1);
-        items.add(c2);
-        items.add(c3);
+        File file = new File("library_catalog.txt");
+
+        if (file.exists()) {
+            Scanner fileScanner = null;
+            try {
+                fileScanner = new Scanner(file);
+                while (fileScanner.hasNextLine()) {
+                    String line = fileScanner.nextLine();
+                    if (line.trim().isEmpty()) continue;
+                    String [] parts = line.split(",");
+                    String name = parts[0];
+                    String id = parts[1];
+
+                    LibraryItem item;
+                    if (id.startsWith("1")) {
+                        item = new Book(name, id);
+                    } else if (id.startsWith("2")) {
+                        item = new Movie(name, id);
+                    } else if (id.startsWith("3")) {
+                        item = new ComicBook(name, id);
+                    } else {
+                        System.out.println("Invalid items. Unknown ID identifier");
+                        continue;
+                    }
+
+                    String rawCheckoutDate = parts[2].trim();
+                    LocalDate checkoutDate = (rawCheckoutDate.equals("null") || rawCheckoutDate.isEmpty()) ? null : LocalDate.parse(rawCheckoutDate);
+
+                    boolean checkedOut = Boolean.parseBoolean(parts[3]);
+                    int loanPeriod = Integer.parseInt(parts[4]);
+
+                    String rawDueDate = parts[5].trim();
+                    LocalDate dueDate = (rawDueDate.equals("null") || rawDueDate.isEmpty()) ? null : LocalDate.parse(rawDueDate);
+
+                    item.setCheckedOut(checkedOut);
+                    item.setCheckoutDate(checkoutDate);
+                    item.setLoanPeriod(loanPeriod);
+                    item.setDueDate(dueDate);
+
+                    items.add(item);
+                }
+            } catch (IOException e) {
+                System.err.println("Could not load catalog file: " + e.getMessage());
+            } finally {
+                if (fileScanner != null) {
+                    fileScanner.close();
+                }
+            }
+        }
+
+        if (items.isEmpty()) {
+            Book b1 = new Book("The Lightning Thief", "1459");
+            Book b2 = new Book("Divergent", "1275");
+            Book b3 = new Book("Of Mice and Men", "1597");
+            Movie m1 = new Movie("The Odysseus", "2947");
+            Movie m2 = new Movie("Spiderman: Brand New Day", "2005");
+            Movie m3 = new Movie("Oppenheimer", "2495");
+            ComicBook c1 = new ComicBook("Batman: Volume 3", "3972");
+            ComicBook c2 = new ComicBook("Spiderman: Volume 24", "3907");
+            ComicBook c3 = new ComicBook("Black Panther: Volume 39", "3455");
+            items.add(b1);
+            items.add(b2);
+            items.add(b3);
+            items.add(m1);
+            items.add(m2);
+            items.add(m3);
+            items.add(c1);
+            items.add(c2);
+            items.add(c3);
+        }
 
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
@@ -36,7 +91,7 @@ public class Main {
             System.out.println("5. Check fee for overdue item");
             System.out.println("6. Exit");
             int choice = scanner.nextInt();
-            scanner.nextLine(); // Clears the leftover newline character
+            scanner.nextLine(); 
 
             switch (choice) {
                 case 1:
@@ -209,15 +264,19 @@ public class Main {
                             System.out.println("The late fee would be $" + i.getLateFee());
                         }
                     }
-
-
-
-
-
                 }
                 break;
 
                 case 6:
+                    try {
+                        FileWriter writer = new FileWriter("library_catalog.txt");
+                        for (LibraryItem i : items) {
+                            writer.write(i.getTitle() + "," + i.getId() + "," + i.getCheckedOutDate() + "," + i.getCheckedOut() + "," + i.getLoanPeriod() + "," + i.getDueDate() + "\n");
+                        }
+                        writer.close();
+                    } catch (IOException e) {
+                        System.out.println("Error saving file.");
+                    }
                     running = false;
                     break;
             }
