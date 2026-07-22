@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.time.LocalDate;
+
 
 public class Main {
     public static void main (String[] args) {
@@ -31,7 +33,8 @@ public class Main {
             System.out.println("2. View movie catalog");
             System.out.println("3. View comic catalog");
             System.out.println("4. Add item to library collection");
-            System.out.println("5. Exit");
+            System.out.println("5. Check fee for overdue item");
+            System.out.println("6. Exit");
             int choice = scanner.nextInt();
             scanner.nextLine(); // Clears the leftover newline character
 
@@ -192,7 +195,29 @@ public class Main {
                         break;
                     }
                     break;
-                case 5:
+
+
+                case 5: {
+                    System.out.println("What item are you checking?");
+                    String itemCheck = scanner.nextLine();
+                    for (LibraryItem i : items) {
+                        if (itemCheck.equalsIgnoreCase(i.getTitle())) {
+                            System.out.println("Enter the days overdue: ");
+                            int daysOverdue = scanner.nextInt();
+                            i.setDueDate(LocalDate.now().minusDays(daysOverdue));
+                            i.getLateFee();
+                            System.out.println("The late fee would be $" + i.getLateFee());
+                        }
+                    }
+
+
+
+
+
+                }
+                break;
+
+                case 6:
                     running = false;
                     break;
             }
